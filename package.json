@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "dev:server": "ng serve --host 0.0.0.0 --port 4225",
     "watch": "ng build --watch --configuration development"
   },
   "private": true,
