@@ -1,0 +1,53 @@
+<!-- src/app/features/automobile/automobile-discover/automobile-discover.component.html -->
+<!-- VERSION 1 (Section 903) - Discovery page layout -->
+
+<div class="discover-container">
+  <!-- Header -->
+  <div class="discover-header">
+    <h1>Automobile Discovery</h1>
+    <span class="results-count">
+      {{ totalResults }} {{ totalResults === 1 ? 'result' : 'results' }}
+    </span>
+  </div>
+
+  <!-- Query Panel -->
+  <div class="panel">
+    <div class="panel-header" (click)="togglePanel('query')">
+      <h3>Filters</h3>
+      <span class="toggle-icon">{{ isPanelCollapsed('query') ? '▶' : '▼' }}</span>
+    </div>
+    <div class="panel-content" *ngIf="!isPanelCollapsed('query')">
+      <app-query-panel
+        [domainConfig]="domainConfig"
+        (urlParamsChange)="onUrlParamsChange($event)"
+        (clearAllFilters)="onClearAllFilters()">
+      </app-query-panel>
+    </div>
+  </div>
+
+  <!-- Statistics Panel -->
+  <div class="panel">
+    <div class="panel-header" (click)="togglePanel('stats')">
+      <h3>Statistics</h3>
+      <span class="toggle-icon">{{ isPanelCollapsed('stats') ? '▶' : '▼' }}</span>
+    </div>
+    <div class="panel-content" *ngIf="!isPanelCollapsed('stats')">
+      <app-statistics-panel-2
+        [domainConfig]="domainConfig">
+      </app-statistics-panel-2>
+    </div>
+  </div>
+
+  <!-- Results Table -->
+  <div class="panel">
+    <div class="panel-header" (click)="togglePanel('results')">
+      <h3>Results</h3>
+      <span class="toggle-icon">{{ isPanelCollapsed('results') ? '▶' : '▼' }}</span>
+    </div>
+    <div class="panel-content" *ngIf="!isPanelCollapsed('results')">
+      <app-basic-results-table
+        [domainConfig]="domainConfig">
+      </app-basic-results-table>
+    </div>
+  </div>
+</div>

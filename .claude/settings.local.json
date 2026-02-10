@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(librarian)",
+      "Skill(librarian:*)",
+      "Skill(audit)",
+      "Skill(audit:*)"
+    ]
+  }
+}

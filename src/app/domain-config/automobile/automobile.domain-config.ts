@@ -1,0 +1,153 @@
+// src/app/domain-config/automobile/automobile.domain-config.ts
+// VERSION 2 (Section 654) - Automobile domain configuration assembly with real chart sources
+
+/**
+ * Automobile Domain Configuration
+ *
+ * Complete domain configuration combining all models, adapters, and UI configs
+ * from milestones D1-D4.
+ */
+
+import { Injector, Provider } from '@angular/core';
+import { DomainConfig } from '../../framework/models';
+import { ApiService, DOMAIN_CONFIG } from '../../framework/services';
+import { environment } from '../../../environments/environment';
+import {
+  AutoSearchFilters,
+  VehicleResult,
+  VehicleStatistics
+} from './models';
+import {
+  AutomobileApiAdapter,
+  AutomobileUrlMapper,
+  AutomobileCacheKeyBuilder
+} from './adapters';
+import {
+  AUTOMOBILE_TABLE_CONFIG,
+  AUTOMOBILE_FILTER_DEFINITIONS,
+  AUTOMOBILE_QUERY_CONTROL_FILTERS,
+  AUTOMOBILE_HIGHLIGHT_FILTERS,
+  AUTOMOBILE_CHART_CONFIGS,
+  createAutomobilePickerConfigs
+} from './configs';
+import {
+  ManufacturerChartDataSource,
+  YearChartDataSource,
+  BodyClassChartDataSource,
+  TopModelsChartDataSource
+} from './chart-sources';
+
+/**
+ * Factory function to create Automobile Domain Configuration
+ *
+ * This factory creates the domain configuration with properly injected dependencies.
+ * Must be called with Angular's Injector to resolve service dependencies.
+ *
+ * @param injector - Angular injector for resolving dependencies
+ * @returns Complete automobile domain configuration
+ *
+ * @example
+ * // In app module
+ * providers: [
+ *   {
+ *     provide: DOMAIN_CONFIG,
+ *     useFactory: createAutomobileDomainConfig,
+ *     deps: [Injector]
+ *   }
+ * ]
+ */
+export function createAutomobileDomainConfig(injector: Injector): DomainConfig<
+  AutoSearchFilters,
+  VehicleResult,
+  VehicleStatistics
+> {
+  const apiService = injector.get(ApiService);
+  const apiBaseUrl = environment.apiBaseUrl;
+
+  return {
+    // ==================== Identity ====================
+    domainName: 'automobile',
+    domainLabel: 'Automobile Discovery',
+    apiBaseUrl: apiBaseUrl,
+
+    // ==================== Type Models ====================
+    filterModel: AutoSearchFilters,
+    dataModel: VehicleResult,
+    statisticsModel: VehicleStatistics,
+
+    // ==================== Adapters ====================
+    apiAdapter: new AutomobileApiAdapter(apiService, apiBaseUrl),
+    urlMapper: new AutomobileUrlMapper(),
+    cacheKeyBuilder: new AutomobileCacheKeyBuilder(),
+
+    // ==================== UI Configuration ====================
+    tableConfig: AUTOMOBILE_TABLE_CONFIG,
+    pickers: createAutomobilePickerConfigs(injector),
+    filters: AUTOMOBILE_FILTER_DEFINITIONS,
+    queryControlFilters: AUTOMOBILE_QUERY_CONTROL_FILTERS,
+    highlightFilters: AUTOMOBILE_HIGHLIGHT_FILTERS,
+    charts: AUTOMOBILE_CHART_CONFIGS,
+
+    // Chart data sources (Phase 7 - 651-654)
+    chartDataSources: {
+      'manufacturer': new ManufacturerChartDataSource(),
+      'top-models': new TopModelsChartDataSource(),
+      'body-class': new BodyClassChartDataSource(),
+      'year': new YearChartDataSource()
+    },
+
+    // ==================== Feature Flags ====================
+    features: {
+      // Required features
+      highlights: true,
+      popOuts: true,
+      rowExpansion: true,
+
+      // Optional features
+      statistics: true,
+      export: true,
+      columnManagement: true,
+      statePersistence: true
+    },
+
+    // ==================== Metadata ====================
+    metadata: {
+      version: '1.0.0',
+      description: 'Automobile vehicle discovery and analysis',
+      author: 'Vroom Development Team',
+      createdAt: '2026-02-09',
+      updatedAt: '2026-02-09'
+    }
+  };
+}
+
+/**
+ * Angular dependency injection provider for Automobile Domain Configuration
+ *
+ * Pre-configured provider that can be used directly in Angular module declarations
+ * to register the automobile domain configuration with the dependency injection container.
+ *
+ * @constant {Provider} AUTOMOBILE_DOMAIN_PROVIDER
+ * @remarks
+ * This is an Angular Provider object that:
+ * - Provides the DOMAIN_CONFIG injection token
+ * - Uses a factory function to create the configuration instance
+ * - Automatically resolves the Injector dependency
+ *
+ * **Usage in Module**:
+ * ```typescript
+ * @NgModule({
+ *   providers: [AUTOMOBILE_DOMAIN_PROVIDER] // Add to any module
+ * })
+ * export class AppModule { }
+ * ```
+ *
+ * @see createAutomobileDomainConfig - The factory function that creates the configuration
+ * @see DomainConfig - The interface describing configuration structure
+ * @see DOMAIN_CONFIG - The injection token this provider uses
+ */
+export const AUTOMOBILE_DOMAIN_PROVIDER: Provider = {
+  provide: DOMAIN_CONFIG,
+  useFactory: createAutomobileDomainConfig,
+  deps: [Injector]
+};
