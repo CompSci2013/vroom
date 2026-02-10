@@ -1,12 +1,13 @@
 // src/app/app.component.ts
-// VERSION 3 (Section 103) - With router outlet and routerLink
-// Replaces VERSION 2 from Section 102
+// VERSION 4 (Section 312) - Added PrimeNG Toast component
+// Replaces VERSION 3 from Section 103
 
 import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-root',
   template: `
+    <p-toast key="app-toast"></p-toast>
     <header class="app-header">
       <div class="app-header-brand">
         <span class="app-header-logo">🚗</span>
