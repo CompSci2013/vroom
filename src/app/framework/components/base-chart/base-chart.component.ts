@@ -177,7 +177,7 @@ export class BaseChartComponent implements OnInit, AfterViewInit, OnDestroy, OnC
   @HostListener('window:resize')
   onWindowResize(): void {
     if (this.plotlyElement) {
-      Plotly.Plots.resize(this.plotlyElement);
+      Plotly.relayout(this.plotlyElement, { autosize: true });
     }
   }
 

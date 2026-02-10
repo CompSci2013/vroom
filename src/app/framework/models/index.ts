@@ -1,16 +1,20 @@
-// src/app/framework/models/index.ts
-// VERSION 9 (Section 209) - Added error notification exports - PHASE 2 COMPLETE
-// Replaces VERSION 8 from Section 208
-
-// This barrel file exports all framework model interfaces.
-// Import from '@app/framework/models' instead of individual files.
-
-export * from './domain-config.interface';
-export * from './resource-management.interface';
-export * from './filter-definition.interface';
-export * from './table-config.interface';
-export * from './picker-config.interface';
+/**
+ * Framework Models - Barrel Exports
+ */
 export * from './api-response.interface';
-export * from './pagination.interface';
-export * from './popout.interface';
+export * from './domain-config.interface';
 export * from './error-notification.interface';
+// filter-definition.interface exports FilterDefinition<T> which is re-exported
+// via domain-config.interface as QueryFilterDefinition - skip to avoid duplicate
+export {
+  FilterDefinition as QueryFilterDefinition,
+  FilterOption as QueryFilterOption,
+  RangeConfig
+} from './filter-definition.interface';
+// Re-export FilterOption as FilterOption for query-panel compatibility
+export { FilterOption } from './filter-definition.interface';
+export * from './pagination.interface';
+export * from './picker-config.interface';
+export * from './popout.interface';
+export * from './resource-management.interface';
+export * from './table-config.interface';

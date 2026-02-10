@@ -11,7 +11,7 @@
  * Domain: Automobile Discovery
  */
 
-import { FilterDefinition, FilterOption } from '../../../framework/models/filter-definition.interface';
+import { QueryFilterDefinition, QueryFilterOption } from '../../../framework/models';
 import { HighlightFilters } from '../models/automobile.filters';
 import { environment } from '../../../../environments/environment';
 
@@ -36,7 +36,7 @@ import { environment } from '../../../../environments/environment';
  * // Charts render stacked bars showing highlighted (Ford) vs other manufacturers
  * ```
  */
-export const AUTOMOBILE_HIGHLIGHT_FILTERS: FilterDefinition<HighlightFilters>[] = [
+export const AUTOMOBILE_HIGHLIGHT_FILTERS: QueryFilterDefinition<HighlightFilters>[] = [
   /**
    * Highlight Manufacturer filter (Multiselect)
    * URL parameter: h_manufacturer
@@ -46,7 +46,7 @@ export const AUTOMOBILE_HIGHLIGHT_FILTERS: FilterDefinition<HighlightFilters>[] 
     label: 'Highlight Manufacturer',
     type: 'multiselect',
     optionsEndpoint: `${environment.apiBaseUrl}/filters/manufacturers`,
-    optionsTransformer: (response: any): FilterOption[] => {
+    optionsTransformer: (response: any): QueryFilterOption[] => {
       if (response && response.manufacturers) {
         return response.manufacturers.map((m: string) => ({
           value: m,
@@ -70,8 +70,8 @@ export const AUTOMOBILE_HIGHLIGHT_FILTERS: FilterDefinition<HighlightFilters>[] 
     label: 'Highlight Models',
     type: 'multiselect',
     optionsEndpoint: `${environment.apiBaseUrl}/manufacturer-model-combinations`,
-    optionsTransformer: (response: any): FilterOption[] => {
-      const options: FilterOption[] = [];
+    optionsTransformer: (response: any): QueryFilterOption[] => {
+      const options: QueryFilterOption[] = [];
       if (response && response.data) {
         // Flatten nested structure: data[].manufacturer + data[].models[].model
         for (const manufacturerGroup of response.data) {
@@ -103,7 +103,7 @@ export const AUTOMOBILE_HIGHLIGHT_FILTERS: FilterDefinition<HighlightFilters>[] 
     label: 'Highlight Body Class',
     type: 'multiselect',
     optionsEndpoint: `${environment.apiBaseUrl}/filters/body-classes`,
-    optionsTransformer: (response: any): FilterOption[] => {
+    optionsTransformer: (response: any): QueryFilterOption[] => {
       if (response && response.body_classes) {
         return response.body_classes.map((b: string) => ({
           value: b,

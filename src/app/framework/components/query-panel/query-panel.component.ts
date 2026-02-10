@@ -26,7 +26,7 @@ import { AutoCompleteModule } from 'primeng/autocomplete';
 import { CheckboxModule } from 'primeng/checkbox';
 import { CalendarModule } from 'primeng/calendar';
 
-import { DomainConfig, InlineInlineFilterDefinition, FilterOption } from '../../models';
+import { DomainConfig, InlineFilterDefinition, FilterOption } from '../../models';
 import { ResourceManagementService } from '../../services/resource-management.service';
 import { PopOutContextService } from '../../services/popout-context.service';
 import { PopOutMessageType } from '../../models/popout.interface';

@@ -137,9 +137,14 @@ export class DockviewStatisticsPanelComponent implements OnInit, AfterViewInit, 
       this.domainConfig = this.domainRegistry.getActive();
     }
 
+    console.log('[DockviewStats] ngOnInit - domainConfig:', this.domainConfig);
+    console.log('[DockviewStats] ngOnInit - chartDataSources:', this.domainConfig.chartDataSources);
+    console.log('[DockviewStats] ngOnInit - chartIds:', this.chartIds);
+
     // Initialize chart titles from data sources
     this.chartIds.forEach(chartId => {
       const dataSource = this.domainConfig.chartDataSources?.[chartId];
+      console.log('[DockviewStats] Chart', chartId, 'dataSource:', dataSource);
       if (dataSource) {
         this.chartTitles.set(chartId, dataSource.getTitle());
       }
@@ -194,16 +199,24 @@ export class DockviewStatisticsPanelComponent implements OnInit, AfterViewInit, 
   private initializeDockview(): void {
     const container = this.dockviewContainer.nativeElement;
 
+    console.log('[DockviewStats] Initializing dockview');
+    console.log('[DockviewStats] Container:', container);
+    console.log('[DockviewStats] chartIds:', this.chartIds);
+    console.log('[DockviewStats] chartElements count:', this.chartElements?.length);
+
     // Map to store chart elements by their ID
     const chartElementsMap = new Map<string, HTMLElement>();
 
     // Find all chart wrapper elements
     this.chartElements.forEach(el => {
       const chartId = el.nativeElement.getAttribute('data-chart-id');
+      console.log('[DockviewStats] Found chart element:', chartId, el.nativeElement);
       if (chartId) {
         chartElementsMap.set(chartId, el.nativeElement);
       }
     });
+
+    console.log('[DockviewStats] chartElementsMap size:', chartElementsMap.size);
 
     // Create dockview instance
     // Note: disableFloatingGroups prevents conflicts with PopOutManagerService

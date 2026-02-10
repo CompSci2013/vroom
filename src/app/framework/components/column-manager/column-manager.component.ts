@@ -148,8 +148,8 @@ export class ColumnManagerComponent implements OnInit, OnDestroy {
    */
   private initializeColumnStates(): void {
     this.columnStates = this.columns.map((col, index) => ({
-      field: col.field,
-      visible: col.hidden !== true,
+      field: String(col.field),
+      visible: true,
       order: index
     }));
   }
@@ -163,15 +163,16 @@ export class ColumnManagerComponent implements OnInit, OnDestroy {
 
     // Add states for all current columns
     this.columns.forEach((col, index) => {
-      const saved = savedByField.get(col.field);
+      const fieldStr = String(col.field);
+      const saved = savedByField.get(fieldStr);
       if (saved) {
         merged.push({ ...saved });
-        savedByField.delete(col.field);
+        savedByField.delete(fieldStr);
       } else {
         // New column not in saved states
         merged.push({
-          field: col.field,
-          visible: col.hidden !== true,
+          field: fieldStr,
+          visible: true,
           order: index + 1000 // Put new columns at end
         });
       }

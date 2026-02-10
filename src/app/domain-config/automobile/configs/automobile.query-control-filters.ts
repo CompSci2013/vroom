@@ -10,7 +10,7 @@
  * Domain: Automobile Discovery
  */
 
-import { QueryFilterDefinition, FilterOption } from '../../../framework/models';
+import { QueryFilterDefinition, QueryFilterOption } from '../../../framework/models';
 import { AutoSearchFilters } from '../models/automobile.filters';
 import { environment } from '../../../../environments/environment';
 
@@ -35,7 +35,7 @@ export const AUTOMOBILE_QUERY_CONTROL_FILTERS: QueryFilterDefinition<AutoSearchF
     label: 'Manufacturer',
     type: 'multiselect',
     optionsEndpoint: `${environment.apiBaseUrl}/filters/manufacturers`,
-    optionsTransformer: (response: any): FilterOption[] => {
+    optionsTransformer: (response: any): QueryFilterOption[] => {
       if (response && response.manufacturers) {
         return response.manufacturers.map((m: string) => ({
           value: m,
@@ -57,7 +57,7 @@ export const AUTOMOBILE_QUERY_CONTROL_FILTERS: QueryFilterDefinition<AutoSearchF
     label: 'Model',
     type: 'multiselect',
     optionsEndpoint: `${environment.apiBaseUrl}/filters/models`,
-    optionsTransformer: (response: any): FilterOption[] => {
+    optionsTransformer: (response: any): QueryFilterOption[] => {
       if (response && response.models) {
         return response.models.map((m: string) => ({
           value: m,
@@ -79,7 +79,7 @@ export const AUTOMOBILE_QUERY_CONTROL_FILTERS: QueryFilterDefinition<AutoSearchF
     label: 'Body Class',
     type: 'multiselect',
     optionsEndpoint: `${environment.apiBaseUrl}/filters/body-classes`,
-    optionsTransformer: (response: any): FilterOption[] => {
+    optionsTransformer: (response: any): QueryFilterOption[] => {
       if (response && response.body_classes) {
         return response.body_classes.map((b: string) => ({
           value: b,
@@ -129,10 +129,10 @@ export const AUTOMOBILE_QUERY_CONTROL_FILTERS: QueryFilterDefinition<AutoSearchF
     label: 'Manufacturer & Model',
     type: 'multiselect',
     optionsEndpoint: `${environment.apiBaseUrl}/manufacturer-model-combinations?page=1&size=100`,
-    optionsTransformer: (response: any): FilterOption[] => {
+    optionsTransformer: (response: any): QueryFilterOption[] => {
       // Response structure: { total, data: [ { manufacturer, count, models: [ { model, count } ] } ] }
       if (response && response.data) {
-        const options: FilterOption[] = [];
+        const options: QueryFilterOption[] = [];
         for (const mfr of response.data) {
           for (const modelObj of mfr.models || []) {
             options.push({

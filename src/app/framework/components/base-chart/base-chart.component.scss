@@ -1,11 +1,35 @@
 // src/app/framework/components/base-chart/base-chart.component.scss
-// VERSION 1 (Section 801) - Chart container styles
+// VERSION 2 - Chart container styles with hardcoded dark theme colors
 
 .chart-wrapper {
   width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  margin-bottom: 0.5rem;
+}
+
+.chart-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.highlight-indicator {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--primary-color);
+  background-color: rgba(var(--primary-color-rgb), 0.1);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
 }
 
 .chart-container {
@@ -20,17 +44,18 @@
   justify-content: center;
   align-items: center;
   height: 300px;
-  color: var(--text-color-secondary);
+  color: #888888;
   font-style: italic;
 }
 
+// Error boundary styles - dark theme
 .chart-error {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 300px;
-  background-color: var(--surface-ground, #f8f9fa);
-  border: 1px dashed var(--red-400, #f87171);
+  background-color: #1a1a1a;
+  border: 1px dashed #f87171;
   border-radius: 6px;
   padding: 2rem;
 
@@ -40,20 +65,20 @@
 
     .pi-exclamation-triangle {
       font-size: 2.5rem;
-      color: var(--red-500, #ef4444);
+      color: #ef4444;
       margin-bottom: 1rem;
     }
 
     .error-title {
       font-size: 1.1rem;
       font-weight: 600;
-      color: var(--text-color);
+      color: #ffffff;
       margin: 0 0 0.5rem 0;
     }
 
     .error-message {
       font-size: 0.875rem;
-      color: var(--text-color-secondary);
+      color: #888888;
       margin: 0 0 1rem 0;
       word-break: break-word;
     }
