@@ -1,4 +1,4 @@
 // src/app/framework/tokens/index.ts
-// VERSION 1 (Section 306)
+// VERSION 2 (Section 315) - Framework injection tokens
 
 export * from './popout.token';

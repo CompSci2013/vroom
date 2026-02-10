@@ -1,5 +1,5 @@
 // src/app/framework/services/index.ts
-// VERSION 12 (Section 313) - Added HttpErrorInterceptor
+// VERSION 13 (Section 314) - Added GlobalErrorHandler
 
 // This barrel file exports all framework services.
 // Import from '@app/framework/services' instead of individual files.
@@ -17,3 +17,4 @@ export * from './picker-config-registry.service';
 export * from './resource-management.service';
 export * from './error-notification.service';
 export * from './http-error.interceptor';
+export * from './global-error.handler';

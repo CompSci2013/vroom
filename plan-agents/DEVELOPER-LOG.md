@@ -7,7 +7,250 @@
 
 ## Current Session
 
-### Completed Document: 313-http-error-interceptor.md
+### Completed Document: 503-api-adapter.md
+
+**Status:** COMPLETE - PHASE 5 COMPLETE
+
+**Started:** 2026-02-10
+**Completed:** 2026-02-10
+
+### Notes
+
+Phase 5: Domain Adapters - API adapter and cache key builder (final section of Phase 5).
+
+Files created:
+- `src/app/domains/automobile/adapters/automobile-api.adapter.ts` - VERSION 1, implements IApiAdapter
+- `src/app/domains/automobile/adapters/automobile-cache-key.builder.ts` - VERSION 1, implements ICacheKeyBuilder
+
+Files modified:
+- `src/app/domains/automobile/adapters/index.ts` - VERSION 3, complete adapters
+
+Key implementation details:
+- **AutomobileApiAdapter** — Fetches vehicle data from API
+  - Plain class, NOT Angular service (instantiated in domain config)
+  - `fetchData()` — Makes API call, transforms response with VehicleResult.fromApiResponse()
+  - `fetchStatistics()` — Fetches stats only (without vehicle data)
+  - `filtersToApiParams()` — Converts filters to API query params including h_* highlights
+- **AutomobileCacheKeyBuilder** — Creates deterministic cache keys
+  - Key format: `vehicles:manufacturer=Toyota|page=1|h_yearMin=2020`
+  - Includes all filter fields and highlight params
+  - Same filters always produce same key (deterministic)
+
+**Phase 5 Aha Moment:** "Adapters are the bridge between generic framework code and domain-specific logic. They enable reusability without sacrificing type safety."
+
+---
+
+### Previous Document: 502-url-mapper-adapter.md
+
+**Status:** COMPLETE
+
+**Started:** 2026-02-10
+**Completed:** 2026-02-10
+
+### Notes
+
+Phase 5: Domain Adapters - URL mapper adapter implementation.
+
+Files created:
+- `src/app/domains/automobile/adapters/automobile-url-mapper.ts` - VERSION 1, implements IFilterUrlMapper
+
+Files modified:
+- `src/app/domains/automobile/adapters/index.ts` - VERSION 2, exports URL mapper
+
+Key implementation details:
+- **AutomobileUrlMapper** — Bidirectional filter ↔ URL conversion
+- **toUrlParams()** — Converts AutoSearchFilters to Params (strings)
+- **fromUrlParams()** — Parses Params back to AutoSearchFilters (typed)
+- **extractHighlights()** — Finds h_* prefixed params for chart segmentation
+- **Type conversion** — String ↔ number, string ↔ array (comma-separated)
+- **Validation** — validateUrlParams() checks numeric fields, year range, sort direction
+- **Helper methods** — buildShareableUrl(), getParameterMapping()
+
+**Section 502 Aha Moment:** "Bidirectional mapping is essential — filters ↔ URL must work both ways with proper type conversion."
+
+---
+
+### Previous Document: 501-domain-adapter-pattern.md
+
+**Status:** COMPLETE
+
+**Started:** 2026-02-10
+**Completed:** 2026-02-10
+
+### Notes
+
+Phase 5: Domain Adapters - Adapter pattern introduction and directory setup.
+
+Directory created:
+- `src/app/domains/automobile/adapters/` - Domain adapters directory
+
+Files created:
+- `src/app/domains/automobile/adapters/index.ts` - VERSION 1, barrel file with placeholders
+
+Key concepts established:
+- **Adapter pattern** — Bridges framework code to domain-specific logic
+- **Three adapters:**
+  - `IFilterUrlMapper<TFilters>` — Convert filters ↔ URL params
+  - `IApiAdapter<TFilters, TData, TStatistics>` — Fetch data from backend
+  - `ICacheKeyBuilder<TFilters>` — Create unique cache keys
+- **Interface-based polymorphism** — Framework depends on interfaces, domains provide implementations
+- **Configuration object** — Adapters bundled in ResourceManagementConfig
+
+**Section 501 Aha Moment:** "Adapters enable domain-agnostic frameworks — framework code works with interfaces, not implementations."
+
+---
+
+### Previous Document: 403-domain-filter-statistics-models.md
+
+**Status:** COMPLETE - PHASE 4 COMPLETE
+
+**Started:** 2026-02-10
+**Completed:** 2026-02-10
+
+### Notes
+
+Phase 4: Domain Models - Filter and statistics models (final section of Phase 4).
+
+Files created:
+- `src/app/domains/automobile/models/automobile.filters.ts` - VERSION 1, HighlightFilters interface and AutoSearchFilters class
+- `src/app/domains/automobile/models/automobile.statistics.ts` - VERSION 1, statistic classes
+
+Files modified:
+- `src/app/domains/automobile/models/index.ts` - VERSION 3, complete domain models
+
+Key implementation details:
+- **HighlightFilters** — Interface for h_* URL parameters (chart segmentation)
+- **AutoSearchFilters** — Class with filter fields, pagination, sorting
+  - Utility methods: isEmpty(), clone(), merge(), clearSearch(), getActiveFilterCount()
+  - Static methods: fromPartial(), getDefaults()
+- **ManufacturerStat, ModelStat, BodyClassStat, YearStat** — Individual statistic classes
+- **VehicleStatistics** — Comprehensive statistics with two API format handlers:
+  - Array-based format (topManufacturers, etc.)
+  - Segmented format (byManufacturer with {total, highlighted})
+- **Segmented data preserved** — Raw byManufacturer, byBodyClass, byYearRange for chart highlighting
+
+**Phase 4 Aha Moment:** "Domain models are more than data containers — they encapsulate transformation logic, business rules, and computed values."
+
+---
+
+### Previous Document: 402-domain-data-models.md
+
+**Status:** COMPLETE
+
+**Started:** 2026-02-10
+**Completed:** 2026-02-10
+
+### Notes
+
+Phase 4: Domain Models - Core data models for automobile domain.
+
+Files created:
+- `src/app/domains/automobile/models/automobile.data.ts` - VERSION 1, VehicleResult and VinInstance classes
+
+Files modified:
+- `src/app/domains/automobile/models/index.ts` - VERSION 2, exports automobile.data
+
+Key implementation details:
+- **VehicleResult** — Aggregate vehicle configuration with instance_count
+  - Fields: vehicle_id, manufacturer, model, year, body_class, instance_count, etc.
+  - Methods: getDisplayName(), getFullDescription(), hasInstances(), getAge(), isCurrentYear()
+- **VinInstance** — Individual VIN record
+  - Fields: vin, vehicle_id, registration_date, registration_state, odometer_reading, etc.
+  - Methods: getFormattedVin(), isValidLength()
+- **API flexibility** — Both classes handle snake_case and camelCase field names via fromApiResponse()
+- **Type coercion** — Number() ensures numeric types from string API responses
+
+**Section 402 Aha Moment:** "Models encapsulate transformation — the class knows how to create itself from API data."
+
+---
+
+### Previous Document: 401-base-model-interface.md
+
+**Status:** COMPLETE
+
+**Started:** 2026-02-10
+**Completed:** 2026-02-10
+
+### Notes
+
+Phase 4: Domain Models - Base model interface patterns.
+
+Directory created:
+- `src/app/domains/automobile/models/` - Domain models directory
+
+Files created:
+- `src/app/domains/automobile/models/index.ts` - VERSION 1, barrel file
+
+Key conventions established:
+- **Class over interface** — Enables methods, factories, instanceof
+- **Non-null assertion** — `field!: string` for required fields
+- **Partial constructor** — `constructor(partial?: Partial<T>)`
+- **Static factory** — `fromApiResponse(data: any): T`
+- **Display methods** — `getDisplayName(): string`
+- **JSDoc documentation** — On all properties and methods
+
+**Phase 4 Aha Moment:** "Classes encapsulate both data and behavior — the model knows how to transform and display itself."
+
+---
+
+### Previous Document: 315-popout-token.md
+
+**Status:** COMPLETE - PHASE 3 COMPLETE
+
+**Started:** 2026-02-10
+**Completed:** 2026-02-10
+
+### Notes
+
+Phase 3D: Tokens - Pop-out window detection token (final section of Phase 3).
+
+Files modified:
+- `src/app/framework/tokens/popout.token.ts` - VERSION 2, added factory and provider
+- `src/app/framework/tokens/index.ts` - VERSION 2
+- `src/app/app.module.ts` - VERSION 7, added IS_POPOUT_PROVIDER
+
+Key implementation details:
+- **Injection token** — `IS_POPOUT_TOKEN` provides boolean for pop-out detection
+- **Factory function** — `isPopOutFactory()` checks URL for `/popout/` prefix
+- **Provider export** — `IS_POPOUT_PROVIDER` for easy registration
+- **Compile-time constant** — Value determined once at bootstrap
+- **Template-friendly** — Use directly in templates: `*ngIf="!isPopOut"`
+
+**Phase 3 Aha Moment:** "Services are the nervous system of the application. They coordinate state, handle errors, and enable features to work together seamlessly."
+
+---
+
+### Previous Document: 314-global-error-handler.md
+
+**Status:** COMPLETE - PHASE 3C COMPLETE
+
+**Started:** 2026-02-10
+**Completed:** 2026-02-10
+
+### Notes
+
+Phase 3C: Error Handling - Global error handler (final section of Phase 3C).
+
+Files created:
+- `src/app/framework/services/global-error.handler.ts` - Catch-all for unhandled exceptions
+
+Files modified:
+- `src/app/framework/services/index.ts` - VERSION 13, added GlobalErrorHandler
+- `src/app/app.module.ts` - VERSION 6, registered with `provide: ErrorHandler`
+
+Key implementation details:
+- **Lazy injection** — Uses `Injector.get()` to avoid circular dependency
+- **Error unwrapping** — Extracts actual error from Angular's wrappers
+- **Error categorization** — HTTP, chunk load, promise rejection, generic
+- **Chunk load handling** — Sticky toast prompting page refresh
+- **Console logging** — Grouped logs with stack trace and location
+- **Type-specific display** — Different toast durations per error type
+
+**Phase 3C Aha Moment:** "Errors are inevitable. User-friendly error messages are not."
+
+---
+
+### Previous Document: 313-http-error-interceptor.md
 
 **Status:** COMPLETE
 
@@ -153,7 +396,7 @@ Installed Playwright for automated visual verification:
 
 ## Resume Instructions
 
-**Next document:** 314-global-error-handler.md (Phase 3C: Error Handling)
+**Next document:** 801-base-table-component.md (Phase 8: Framework Components)
 
 **Dev server status:** Running on port 4226
 
@@ -191,6 +434,14 @@ Installed Playwright for automated visual verification:
 | 311-picker-config-registry.md | 2026-02-10 | O(1) picker config lookup - PHASE 3B COMPLETE |
 | 312-error-notification-service.md | 2026-02-10 | Centralized error notification with deduplication |
 | 313-http-error-interceptor.md | 2026-02-10 | Global HTTP error handling with retry |
+| 314-global-error-handler.md | 2026-02-10 | Catch-all for unhandled exceptions - PHASE 3C COMPLETE |
+| 315-popout-token.md | 2026-02-10 | Pop-out detection token - PHASE 3 COMPLETE |
+| 401-base-model-interface.md | 2026-02-10 | Base model patterns and conventions |
+| 402-domain-data-models.md | 2026-02-10 | VehicleResult and VinInstance classes |
+| 403-domain-filter-statistics-models.md | 2026-02-10 | Filter and statistics models - PHASE 4 COMPLETE |
+| 501-domain-adapter-pattern.md | 2026-02-10 | Adapter pattern introduction |
+| 502-url-mapper-adapter.md | 2026-02-10 | URL mapper adapter |
+| 503-api-adapter.md | 2026-02-10 | API adapter and cache key builder - PHASE 5 COMPLETE |
 
 ---
 

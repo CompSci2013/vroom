@@ -1,8 +1,8 @@
 // src/app/app.module.ts
-// VERSION 5 (Section 313) - Added HttpErrorInterceptor
-// Replaces VERSION 4 from Section 312
+// VERSION 7 (Section 315) - Added IS_POPOUT_PROVIDER
+// Replaces VERSION 6 from Section 314
 
-import { NgModule } from '@angular/core';
+import { ErrorHandler, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
@@ -11,8 +11,9 @@ import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 
-// Framework services
-import { HttpErrorInterceptor } from './framework/services';
+// Framework services and tokens
+import { GlobalErrorHandler, HttpErrorInterceptor } from './framework/services';
+import { IS_POPOUT_PROVIDER } from './framework/tokens';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -36,6 +37,11 @@ import { PopoutComponent } from './features/popout/popout.component';
   ],
   providers: [
     MessageService,
+    IS_POPOUT_PROVIDER,
+    {
+      provide: ErrorHandler,
+      useClass: GlobalErrorHandler
+    },
     {
       provide: HTTP_INTERCEPTORS,
       useClass: HttpErrorInterceptor,
