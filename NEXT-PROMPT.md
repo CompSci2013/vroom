@@ -4,98 +4,193 @@
 
 You are continuing work on **vroom**, an Angular 13 programming textbook project. The book teaches URL-First State Management through building an automobile discovery platform.
 
+---
+
+## Current State (as of 2026-02-09)
+
+### Documents Complete
+
+| Phase | Document Numbers | Status |
+|-------|------------------|--------|
+| Phase 0: API Contract | 051, 052, 053 | ✅ Complete |
+| Phase 1: Foundation | 101, 102, 103, 104 | ✅ Complete |
+| Interlude A | 150 | ✅ Complete |
+| Phase 2: Framework Models | 201-209 | ✅ Complete |
+| Interlude B | 250 | ✅ Complete |
+| Phase 3A: Core Services | 301-306 | ✅ Complete |
+| Phase 3B: Popout Services | 307-311 | ✅ Complete |
+| Phase 3C: Error Handling | 312-315 | ✅ Complete |
+| Phase 6: Domain Configs | 601-608 | ✅ Complete |
+| Phase 7: Chart Sources | 651-654 | ✅ Complete |
+
+### Phase 4: Domain Models (Complete)
+
+Pedagogical approach: patterns first, then implementation.
+
+- `401-base-model-interface.md` — Base patterns (class vs interface, partial constructor, factory)
+- `402-domain-data-models.md` — VehicleResult and VinInstance data models
+- `403-domain-filter-statistics-models.md` — AutoSearchFilters and VehicleStatistics
+
+### Phase 5: Domain Adapters (Complete)
+
+Pedagogical approach: adapter pattern concepts first, then implementations.
+
+- `501-domain-adapter-pattern.md` — Adapter pattern, three interfaces, separation of concerns
+- `502-url-mapper-adapter.md` — AutomobileUrlMapper implementation
+- `503-api-adapter.md` — AutomobileApiAdapter and AutomobileCacheKeyBuilder
+
+### Documents Missing
+
+| Phase | Missing Documents |
+|-------|-------------------|
+| Phase 8: Framework Components | 808, 809 |
+| Appendices | 952, 953, 954 |
+
+**Phase 8 per rubric:**
+- 808: Statistics Panel 2
+- 809: Dockview Statistics Panel
+
+**Appendices per rubric:**
+- 952: TypeScript Generics Reference
+- 953: Debugging Guide
+- 954: Glossary
+
+### Documents Present (Phase 8 & 9)
+
+**Phase 8 (801-807):** All present
+**Phase 9 (901-907):** All present
+**Appendices:** Only 951 (RxJS Operator Reference) exists
+
+---
+
 ## Key Files to Read First
 
-1. **`plan/000-book-conventions.md`** — Establishes writing style, document structure, and principles
-2. **`plan/002-dissection-rubric.md`** — The master plan (RECENTLY UPDATED with synthesis from editor/developer agents)
+1. **`plan/002-dissection-rubric.md`** — Master plan with complete document list, phase structure, and Aha Moments
+2. **`plan/000-book-conventions.md`** — Writing style, document structure, and principles
 3. **`plan/053-naming-conventions.md`** — Framework vs domain code separation
 
-## What Was Accomplished This Session
+---
 
-### 1. Agent Vision Analysis
+## Immediate Tasks
 
-Two sub-agents (Editor and Developer-Author) reviewed the rubric and produced vision documents:
-- `plan-agents/editor-vision.md` — Pedagogical assessment, structural critique, risk analysis
-- `plan-agents/developer-author-vision.md` — Code quality strategy, "Aha Moment" map, practical challenges
+### 1. Write Missing Phase 8 Documents
 
-### 2. Rubric Updates (002-dissection-rubric.md)
+- 808-statistics-panel-2.md
+- 809-dockview-statistics-panel.md
 
-The rubric was significantly enhanced with recommendations from both agents:
+### 2. Write Missing Appendices
 
-**New Additions:**
-- **Learning Objectives** section added to document template
-- **Common Problems** section added to document template
-- **Key Takeaways** section added to document template
-- **Code Versioning Convention** — `// VERSION N (Section XXX)` comments for evolving code
-- **Interlude A (150)** — TypeScript Generics Primer before Phase 2
-- **Interlude B (250)** — RxJS Patterns Primer before Phase 3
-- **Phase 3 split into 3A/3B/3C** with integration milestones:
-  - 3A: Core Services (301-306) + URL state demo milestone
-  - 3B: Popout & Specialized Services (307-311) + popout communication milestone
-  - 3C: Error Handling (312-315) + error propagation milestone
-- **Chart Sources renumbered to 650-series** (was 700-series) to reserve 700s for testing
-- **Appendices (950-series)** added: RxJS Reference, Generics Reference, Debugging Guide, Glossary
-- **Repository Strategy** — Tag-per-checkpoint, section commits
-- **Aha Moment** targets for each phase
-- **Guiding Principles 6 & 7** — "Why Before What" and "Aha Moments"
+- 952-typescript-generics-reference.md
+- 953-debugging-guide.md
+- 954-glossary.md
 
-**Key Decision:** Pop-outs are CORE functionality, not optional. The milestone in Phase 3B explicitly demonstrates popout window communication.
+---
 
-### 3. Documents Written/Revised
+## Document Writing Rules
 
-- **`plan/101-project-cleanup.md`** — Revised to match new rubric (added Learning Objectives, Common Problems, Key Takeaways, VERSION comments)
-- **`plan/102-app-shell.md`** — Revised to match new rubric (same additions)
+### Template Compliance
 
-## Next Steps to Continue
+Every document must include these sections (see rubric for full template):
 
-### Immediate: Write Document 103 (Routing)
+```markdown
+# NNN: Title
 
-The next document in sequence is `103-routing.md`. It should:
+**Status:** Planning | In Progress | Complete
+**Depends On:** [list]
+**Blocks:** [list]
 
-1. Follow the enhanced document template from the rubric
-2. Configure Angular Router
-3. Create empty placeholder components for Home, Discover, Popout
-4. Replace `href` with `routerLink` in AppComponent
-5. Add `routerLinkActive` for current route highlighting
-6. Include the Phase 1 Aha Moment: "Routes are the skeleton. The URL is where state lives."
+---
 
-### Then: Continue Phase 1
+## Learning Objectives
+## Objective
+## Why
+## What (with Step NNN.X subsections)
+## Verification
+## Common Problems (table format)
+## Key Takeaways
+## Acceptance Criteria
+## Next Step
+```
 
-- `104-environment-config.md` — Note: Environment was partially done in 101, this may need consolidation
+### Code Conventions
 
-### After Phase 1: Write Interludes
+1. **VERSION comments** — All code blocks must include version tracking:
+   ```typescript
+   // src/app/path/to/file.ts
+   // VERSION 1 (Section NNN) - Description
+   ```
 
-- `150-typescript-generics-primer.md` — Before Phase 2
-- `250-rxjs-patterns-primer.md` — Before Phase 3
+2. **Full file paths** — Always show complete path as first line comment
 
-## Important Context
+3. **Complete code** — No ellipses, no "add similar code" — show everything
 
-### Reference Implementation
-- Location: `~/projects/golden-extension`
-- Commit: `905b6aad13512df55a8a2d9f90900bf5d44ff1af`
+4. **Every import** — Never assume the reader knows what to import
 
-### API Endpoint
-- Base URL: `http://generic-prime.minilab/api/specs/v1`
-- Endpoints documented in `plan/052-automobile-endpoints.md`
+### Aha Moments (Per Phase)
 
-### Angular Version
+| Phase | Aha Moment |
+|-------|------------|
+| Phase 0 | "The API defines everything. Design from the API inward." |
+| Phase 1 | "Routes are the skeleton. The URL is where state lives." |
+| Interlude A | "Generics give us type safety without code duplication." |
+| Phase 2 | "TypeScript interfaces are executable documentation." |
+| Interlude B | "Observables model change over time. That's why they fit state management." |
+| Phase 3A | "The URL is the single source of truth. Components react to URL changes." |
+| Phase 3B | "Pop-out windows share state with the parent through a coordination service." |
+| Phase 3C | "Errors flow through interceptors to a central service. Handle them once." |
+| Phase 4 | "Domain models are shaped by the API. Refer back to document 052." |
+| Phase 5 | "Adapters isolate the API from the application. Only adapters change." |
+| Phase 6 | "Configuration is declarative code. Describe what you want, not how." |
+| Phase 7 | "Chart sources transform domain data into visualization-ready formats." |
+| Phase 8 | "Generic components + specific configuration = infinite reusability." |
+| Phase 9 | "I just built a production application. I understand every line." |
+
+---
+
+## Reference Implementation
+
+All code extracts from the golden-extension project:
+
+| Property | Value |
+|----------|-------|
+| Location | `~/projects/golden-extension` |
+| Commit | `905b6aad13512df55a8a2d9f90900bf5d44ff1af` |
+
+To access:
+```bash
+cd ~/projects/golden-extension
+git checkout 905b6aad13512df55a8a2d9f90900bf5d44ff1af
+```
+
+---
+
+## API Endpoint
+
+| Property | Value |
+|----------|-------|
+| Base URL | `http://generic-prime.minilab/api/specs/v1` |
+| Documentation | `plan/052-automobile-endpoints.md` |
+
+---
+
+## Angular Version
+
 - Angular 13.3.0 (check `package.json`)
 - Uses NgModules (not standalone components)
 
-## Commands to Verify State
+---
 
-```bash
-cd ~/projects/vroom
-ng build    # Should succeed
-ng serve    # Should show shell with header
-```
+## Quality Gates
 
-## Session Continuation Checklist
+Before moving to the next phase:
 
-- [ ] Read `plan/002-dissection-rubric.md` (updated this session)
-- [ ] Read `plan/101-project-cleanup.md` and `plan/102-app-shell.md` to see the document format
-- [ ] Write `plan/103-routing.md` following the template
-- [ ] Continue writing documents in sequence unless instructed otherwise
+1. **Compiles:** `ng build` succeeds with no errors
+2. **Runs:** `ng serve` starts without console errors
+3. **Functions:** Verification steps from each section pass
+4. **Isolated:** No forward references to code not yet written
+5. **Milestone Achieved:** Integration milestone demonstrates working functionality
+
+---
 
 ## Notes
 
@@ -103,4 +198,4 @@ ng serve    # Should show shell with header
 - Every code listing must be copy-paste functional
 - "Why before What" — explain rationale before showing implementation
 - Each phase has an Aha Moment to deliver
-- Pop-outs are core functionality (user confirmed)
+- Pop-outs are CORE functionality (user confirmed), not optional
