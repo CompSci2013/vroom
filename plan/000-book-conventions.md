@@ -166,20 +166,24 @@ Build at: 2026-02-09T17:00:00.000Z - Hash: abc123 - Time: 5000ms
 
 ## Naming Schema
 
-Documents are numbered sequentially:
+Documents are numbered by phase:
 
-| Number | Purpose |
-|--------|---------|
-| 000-099 | Meta documents (conventions, overview) |
-| 100-199 | Project setup and routing |
-| 200-299 | Framework services |
-| 300-399 | UI components |
-| 400-499 | Domain configuration |
-| 500-599 | API integration |
-| 600-699 | Advanced features (pop-outs, highlights) |
-| 700-799 | Testing |
-| 800-899 | Deployment |
-| 900-999 | Appendices |
+| Number | Phase |
+|--------|-------|
+| 000-049 | Meta documents (conventions, rubric) |
+| 050-099 | Phase 0: API Contract & Naming Conventions |
+| 100-149 | Phase 1: Foundation |
+| 150-199 | Interlude A: TypeScript Generics Primer |
+| 200-249 | Phase 2: Framework Models |
+| 250-299 | Interlude B: RxJS Patterns |
+| 300-399 | Phase 3: Framework Services (3A: Core, 3B: Popout, 3C: Error Handling) |
+| 400-499 | Phase 4: Domain Models |
+| 500-599 | Phase 5: Domain Adapters |
+| 600-649 | Phase 6: Domain Configs |
+| 650-699 | Phase 7: Chart Data Sources |
+| 800-899 | Phase 8: Framework Components |
+| 900-949 | Phase 9: Feature Components |
+| 950-999 | Appendices |
 
 ---
 

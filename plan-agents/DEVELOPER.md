@@ -206,4 +206,82 @@ Before I begin implementing:
 
 ---
 
+## Testing and Screenshots Protocol
+
+### When to Run Playwright Tests
+
+Run Playwright tests and capture screenshots when the section produces **visible UI changes**:
+
+| Section Type | Run Tests? | Capture Screenshots? |
+|--------------|------------|---------------------|
+| Phase 1 (routing, app shell) | ✓ Yes | ✓ Yes |
+| Phase 2 (TypeScript interfaces) | No | No |
+| Phase 3 (services) | No | No |
+| Phase 4-6 (domain models/adapters/configs) | No | No |
+| Phase 7 (chart data sources) | No | No |
+| Phase 8-9 (components) | ✓ Yes | ✓ Yes |
+| Interludes (teaching content) | No | No |
+
+**Rule of thumb:** If `ng serve` shows something new in the browser that a reader would want to see, run tests and capture screenshots.
+
+### Testing Infrastructure
+
+- **Package:** `@playwright/test` with Chromium headless
+- **Dev server:** `npm run dev:server` (port 4226)
+- **Test scripts:** `e2e/verify-NNN.js` (one per section with UI)
+- **Screenshots:** `e2e/screenshots/NNN-description.png`
+
+### Screenshot Naming Convention
+
+```
+e2e/screenshots/[section]-[description].png
+
+Examples:
+- 101-project-cleanup.png
+- 102-app-shell.png
+- 103-routing-home.png
+- 801-query-control.png
+```
+
+---
+
+## Session Continuity Protocol
+
+### Update DEVELOPER-LOG.md After Each Section
+
+Upon completing each section, update `plan-agents/DEVELOPER-LOG.md`:
+
+1. **Current Session block:** Update with the just-completed document
+2. **Phase Progress table:** Mark document as complete
+3. **Completed Documents table:** Add entry with date and notes
+4. **Resume Instructions:** Update next document pointer
+5. **Screenshots table:** Add entries if screenshots were captured
+
+This ensures any future session can resume exactly where we left off.
+
+### DEVELOPER-LOG.md Structure
+
+```markdown
+## Current Session
+### Completed Document: NNN-title.md
+**Status:** COMPLETE (note if no screenshots needed)
+**Started/Completed:** dates
+### Notes: what was done
+### Acceptance Criteria: checklist
+
+## Phase N Progress
+| Document | Status | Notes |
+
+## Resume Instructions
+**Next document:** NNN-next-title.md
+
+## Completed Documents
+| Document | Completed | Notes |
+
+## Screenshots
+| Section | File | Description |
+```
+
+---
+
 *Ready to begin implementation on your signal.*
