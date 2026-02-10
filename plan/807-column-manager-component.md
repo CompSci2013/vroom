@@ -751,4 +751,4 @@ Check the template:
 
 ## Next Step
 
-Proceed to `808-export-button-component.md` to build the data export functionality.
+Proceed to `808-statistics-panel-2.md` to build the refined CDK horizontal chart grid.

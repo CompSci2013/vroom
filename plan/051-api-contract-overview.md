@@ -183,7 +183,7 @@ Vehicles from Toyota are highlighted (234 of 665 match the year range 2020-2024)
 This interface is **domain-agnostic** and lives in the framework:
 
 ```typescript
-// src/framework/models/api-response.interface.ts
+// src/app/framework/models/api-response.interface.ts
 
 /**
  * Generic API response interface for paginated endpoints
